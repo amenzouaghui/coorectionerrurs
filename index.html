@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .pricing {
+      width: 300px;
+      max-width: 100%;
+      margin: auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .price {
+      font-size: 18px;
+      color: green;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .features li {
+      padding: 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+<div id="cards-container"></div>
+
+<script>
+  function Card(title, price, features) {
+    const container = document.createElement("div");
+    container.className = "pricing";
+
+    const h2 = document.createElement("h2");
+    h2.className = "title";
+    h2.textContent = title;
+    container.appendChild(h2);
+
+    const p = document.createElement("p");
+    p.className = "price";
+    p.textContent = price;
+    container.appendChild(p);
+
+    const ul = document.createElement("ul");
+    ul.className = "features";
+    features.forEach(f => {
+      const li = document.createElement("li");
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = "Démarrer l’essai";
+    container.appendChild(btn);
+
+    return container;
+  }
+
+  const cardsContainer = document.getElementById("cards-container");
+
+  // Exemple d'utilisation
+  const card1 = Card("Plan de base", "9,99 $ /mois", ["1 Go de stockage", "Support de base", "Toutes les fonctionnalités principales"]);
+  cardsContainer.appendChild(card1);
+
+  const card2 = Card("Plan Pro", "19,99 $ /mois", ["10 Go de stockage", "Support avancé", "Fonctionnalités supplémentaires"]);
+  cardsContainer.appendChild(card2);
+</script>
+
+</body>
+</html>
+<!----"Cette page HTML a des erreurs de syntaxe, des styles mal écrits et un code non réutilisable. 
+Corrigez le HTML et le CSS, rendez le CSS valide et réactif, et transformez la section de carte en un composant JavaScript réutilisable nommé Card(title, price, features)."/->
